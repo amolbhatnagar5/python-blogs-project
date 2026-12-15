@@ -1,0 +1,18 @@
+{% include "header.html" %}
+
+{% include "navbar.html" %}
+
+
+{% if request.session.email != None %}
+ 
+  {% comment %} {% include "add_blog.html" %} {% endcomment %}
+    <script>
+        window.location.href = "{% url 'blog_detail' %}";
+    </script>
+
+
+{% endif %}
+
+ {% include "footer.html" %}
+ 
+

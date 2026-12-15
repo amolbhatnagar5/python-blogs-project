@@ -1,0 +1,139 @@
+{% include "header.html" %}
+
+{% include "navbar.html" %}
+
+{% if not request.session.email %}
+    <script>
+        window.location.replace("{% url 'index' %}");
+    </script>
+{% endif %}
+
+<div class="container-fluid mt-3 d-flex justify-content-center">
+    <table class="w-100 ">
+        <tr>
+            <td class="text-center text-white"><h2>Your Blogs</h2></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td colspan="2"><button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal" style="float:right" onclick="addNew()">Add New Blog+</button></td>
+        </tr>
+    </table>
+</div>
+
+<div class="container-fluid mt-3 d-flex justify-content-center" style="overflow-y:scroll;height: 80vh">
+  <div class="container mt-4">
+    <div class="row g-3">
+
+        {% for item in data %}
+
+            <div class="col-lg-4 col-md-6 col-sm-12 mt-3" style="height: 250px;overflow: hidden;">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ item.title }}
+                        </h5>
+
+                        <h6 class="card-subtitle mb-2 text-muted">
+                            {{ item.type }}
+                        </h6>
+
+                        <p class="card-text">
+                            {{ item.description }}
+                        </p>
+                    </div>
+                 <div class="d-flex justify-content-between align-items-center mb-2 mx-2">
+                    <a href="#" class="card-link">Read More</a>
+
+                    <div class="d-flex gap-5">
+                        <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal"  onclick="edit(
+                            '{{ item.recid }}',
+                            '{{ item.title|escapejs }}',
+                            '{{ item.type|escapejs }}',
+                            '{{ item.description|escapejs }}'
+                        )">Edit</button>
+                        &nbsp;
+                        <button class="btn btn-danger" onclick="deleteBlog('{{item.recid}}')">Delete</button>
+                    </div>
+                </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12">
+                <p class="text-center text-danger">
+                    No blogs found!
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+</div>
+
+
+<script>
+    function edit(id,title,type,description)
+    {
+        document.getElementById("title").value = title;
+        document.getElementById("blog_recid").value = id;
+        document.getElementById("details").value = description;
+        document.getElementById("type").value = type;
+    }
+
+    function deleteBlog(id)
+    {
+       $.ajax({
+        url:"/delete_blog/",
+        type:"GET",
+        data:{recid:id},
+        success:(response)=>{
+           if(response.status == "true")
+           {
+               Swal.fire({
+                    title: "",
+                    text:response.msg,
+                    icon: "success"
+                }).then(()=>{
+                    window.location.reload();
+                });
+            
+           }else{
+               alert(response.msg)
+           }
+        }
+       })
+    }
+
+    function addNew() {
+        document.getElementById("sigup_form").reset();
+    }
+</script>
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color:#5C29AB;border-radius:0">
+        <h5 class="modal-title text-white" id="exampleModalLabel">Add Blog</h5>
+        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+         {% include "add_blog.html" %}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+{% include "footer.html" %}

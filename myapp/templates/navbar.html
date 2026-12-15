@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg navbar-light  sticky-top" style="background-color:#5C29AB" >
+  <b><h1 class="navbar-brand text-white">Crave Knowledge</h1></b>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+     
+    </ul>
+    {% if request.session.email %}
+      <form action="{% url 'logout' %}">
+       {% csrf_token %}
+       <button type="submit" class="btn btn-danger my-2 my-lg-0" onclick="logout()">Logout</button>
+      </form>
+    {% else %}
+       {% if request.path == '/login/' or request.path == '/signup/' or request.path == '/logout/' %}
+      <a href="/get_all_blogs/" class="btn btn-primary">View Blogs</a>&nbsp;
+       {% else %}
+      <a href="/login/" class="btn btn-primary">Login / Signup</a>
+      {% endif %}
+    {% endif %}
+    
+  </div>
+</nav>

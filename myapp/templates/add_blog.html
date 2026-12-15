@@ -1,0 +1,67 @@
+<div class="container-fluid d-flex justify-content-center ">
+    {% comment %} style="border:1px solid gray;box-shadow:0 10px 10px 0 rgba(0,0,0,0.3);width:500px" {% endcomment %}
+   <div class="p-4" style="width:500px">
+       <form method="POST" id="sigup_form">
+        {% csrf_token %}
+        {% comment %} <div class="d-flex justify-content-center">
+            <h4>Add New Blog</h4>
+        </div> {% endcomment %}
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" class="form-control" id="title" aria-describedby="emailHelp" placeholder="Enter Title" name="title">
+        </div>
+        <input type="hidden" name="recid" value="{{request.session.recid}}">
+        <input type="hidden" name="blog_recid" id="blog_recid">
+        <div class="form-group">
+            <label for="type">Type</label>
+            <select name="type" id="type" class="form-control">
+                  <option value="AI">Artificial Intelligence</option>
+                  <option value="WEBTECH">Web Technology</option>
+                  <option value="GAMES">Games</option>
+                  <option value="GENERAL">General</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="detail">Detailed Description</label>
+            <textarea name="description" class="form-control" id="details" rows="5"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-3">Submit</button>
+        
+    </form> 
+   </div>
+</div>
+<script>
+   $('#sigup_form').submit(function(e){
+     e.preventDefault();
+     let formData = new FormData(this);
+     let url = '/submit_blog/'
+     if($('#blog_recid').val() != "" || null)
+     {
+       url = "/submit_edit_blog/"
+     }
+
+     $.ajax({
+      url:url,
+      type:"POST",
+      data:formData,
+      processData: false,
+      contentType: false,
+      success:(response)=>{
+          if(response.status=="true")
+          {
+            Swal.fire({
+                title: "Good job!",
+                text:response.msg,
+                icon: "success"
+            }).then(()=>{
+                window.location.reload();
+            });
+            
+          }else{
+            alert(response.msg)
+          }
+      }
+     })
+   })
+</script>
+
